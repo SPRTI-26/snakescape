@@ -1,0 +1,9 @@
+[gd_scene format=3 uid="uid://bb06sp08gui5o"]
+
+[sub_resource type="BoxMesh" id="BoxMesh_fg8fa"]
+
+[node name="Snakescape world" type="Node3D" unique_id=525691542]
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="." unique_id=1650160205]
+transform = Transform3D(790.80566, 0, 0, 0, 0.36461532, 0, 0, 0, 815.5478, 0, 1.2308807, 0)
+mesh = SubResource("BoxMesh_fg8fa")
