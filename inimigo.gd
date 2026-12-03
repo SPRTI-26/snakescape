@@ -1,6 +1,6 @@
 extends CharacterBody3D
 
-const VELOCIDADE = 5.0
+const VELOCIDADE = 1.0
 const GRAVIDADE = 9.8
 
 @onready var player = get_tree().get_first_node_in_group("player")
