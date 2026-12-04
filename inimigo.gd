@@ -31,3 +31,12 @@ func _physics_process(delta):
 	for i in get_slide_collision_count():
 		var colisao = get_slide_collision(i)
 		print("Colidindo com: ", colisao.get_collider().name)
+
+func _on_area_3d_body_entered(body):
+	print("Area detectou: ", body.name)
+
+	if body.is_in_group("player"):
+		print("Jogador detectado!")
+
+		var tela = get_tree().current_scene.get_node("CanvasLayer/TelaMorte")
+		tela.visible = true

@@ -22,6 +22,9 @@ height = 1.8
 
 [sub_resource type="CapsuleShape3D" id="CapsuleShape3D_uet45"]
 
+[sub_resource type="SphereShape3D" id="SphereShape3D_jkngk"]
+radius = 2.0
+
 [sub_resource type="ProceduralSkyMaterial" id="ProceduralSkyMaterial_t44sn"]
 
 [sub_resource type="Sky" id="Sky_fg8fa"]
@@ -31,7 +34,7 @@ sky_material = SubResource("ProceduralSkyMaterial_t44sn")
 background_mode = 2
 sky = SubResource("Sky_fg8fa")
 
-[node name="Node3D" type="Node3D" unique_id=6495465]
+[node name="Mundo" type="Node3D" unique_id=6495465]
 
 [node name="Ground" type="StaticBody3D" parent="." unique_id=1660133348]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -1, 0)
@@ -62,10 +65,16 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -45, 4, -45)
 script = ExtResource("4_fos0i")
 
 [node name="Sprite3D" type="Sprite3D" parent="BichoEvade" unique_id=24957516]
+billboard = 1
 texture = ExtResource("5_3dxm6")
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="BichoEvade" unique_id=662717965]
 shape = SubResource("CapsuleShape3D_uet45")
+
+[node name="Area3D" type="Area3D" parent="BichoEvade" unique_id=1148220408]
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="BichoEvade/Area3D" unique_id=244316141]
+shape = SubResource("SphereShape3D_jkngk")
 
 [node name="WorldEnvironment" type="WorldEnvironment" parent="." unique_id=22205054]
 environment = SubResource("Environment_t44sn")
@@ -74,3 +83,22 @@ environment = SubResource("Environment_t44sn")
 transform = Transform3D(1, 0, 0, 0, 0.07991315, 0.99680185, 0, -0.99680185, 0.07991315, 0, 8.981309, 0)
 light_energy = 0.474
 shadow_enabled = true
+
+[node name="CanvasLayer" type="CanvasLayer" parent="." unique_id=1559654360]
+
+[node name="TelaMorte" type="ColorRect" parent="CanvasLayer" unique_id=1127235330]
+visible = false
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0.7530765, 0, 0.02497081, 1)
+
+[node name="Label" type="Label" parent="CanvasLayer/TelaMorte" unique_id=430774860]
+layout_mode = 0
+offset_right = 40.0
+offset_bottom = 23.0
+text = "VoCE MoReEU"
+
+[connection signal="area_entered" from="BichoEvade/Area3D" to="BichoEvade" method="_on_area_3d_area_entered"]
