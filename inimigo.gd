@@ -40,3 +40,13 @@ func _on_area_3d_body_entered(body):
 
 		var tela = get_tree().current_scene.get_node("CanvasLayer/TelaMorte")
 		tela.visible = true
+
+var vida = 100
+func receber_dano(dano):
+	vida -= dano
+	
+	print ("Vida da cobra: ", vida)
+	
+	if vida <= 0:
+		queue_free()
+		
