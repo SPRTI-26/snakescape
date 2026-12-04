@@ -5,6 +5,7 @@
 [ext_resource type="Texture2D" uid="uid://c64jxiiocxy4i" path="res://assets/Ground.jpg" id="1_uu6xs"]
 [ext_resource type="Script" uid="uid://bmlxlvwms55xb" path="res://inimigo.gd" id="4_fos0i"]
 [ext_resource type="Texture2D" uid="uid://byfj4bvy4n3im" path="res://assets/snake.jpeg" id="5_3dxm6"]
+[ext_resource type="PackedScene" uid="uid://duxvvik0d8b3u" path="res://node_3d.tscn" id="6_dpq7d"]
 
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_uu6xs"]
 albedo_texture = ExtResource("1_uu6xs")
@@ -100,5 +101,7 @@ layout_mode = 0
 offset_right = 40.0
 offset_bottom = 23.0
 text = "VoCE MoReEU"
+
+[node name="Labirinto" parent="." unique_id=1523165018 instance=ExtResource("6_dpq7d")]
 
 [connection signal="area_entered" from="BichoEvade/Area3D" to="BichoEvade" method="_on_area_3d_area_entered"]

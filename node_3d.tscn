@@ -2,8 +2,6 @@
 
 [node name="Node3D" type="Node3D" unique_id=1523165018]
 
-[node name="Parede01" type="Node" parent="." unique_id=1775045047]
-
 [node name="parede a" type="CSGBox3D" parent="." unique_id=455180336]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.5, -15)
 size = Vector3(30, 3, 0.3)
@@ -47,7 +45,3 @@ size = Vector3(0.3, 3, 30)
 [node name="parede d" type="CSGBox3D" parent="." unique_id=828918564]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 15, 1.5, 0)
 size = Vector3(0.3, 3, 30)
-
-[node name="chao" type="CSGBox3D" parent="." unique_id=2139977783]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.1, 0)
-size = Vector3(30, 0.2, 30)
