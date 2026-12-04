@@ -33,10 +33,6 @@ func _physics_process(delta):
 		print("Colidindo com: ", colisao.get_collider().name)
 
 func _on_area_3d_body_entered(body):
-	print("Area detectou: ", body.name)
-
 	if body.is_in_group("player"):
-		print("Jogador detectado!")
-
-		var tela = get_tree().current_scene.get_node("CanvasLayer/TelaMorte")
-		tela.visible = true
+		var tela = preload("res://death_screen.tscn").instantiate()
+		get_tree().current_scene.get_node("CanvasLayer").add_child(tela)

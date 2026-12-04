@@ -3,7 +3,7 @@
 importer="texture"
 type="CompressedTexture2D"
 uid="uid://c64jxiiocxy4i"
-path.s3tc="res://.godot/imported/Ground.jpg-5fba9c8027ef065ac2679fb353c9ae8a.s3tc.ctex"
+path.s3tc="res://.godot/imported/Ground.jpg-b8eeb089ad693fc61ffb09e8d1a7d71a.s3tc.ctex"
 metadata={
 "imported_formats": ["s3tc_bptc"],
 "vram_texture": true
@@ -11,8 +11,8 @@ metadata={
 
 [deps]
 
-source_file="res://assets/Ground.jpg"
-dest_files=["res://.godot/imported/Ground.jpg-5fba9c8027ef065ac2679fb353c9ae8a.s3tc.ctex"]
+source_file="res://assets/images/Ground.jpg"
+dest_files=["res://.godot/imported/Ground.jpg-b8eeb089ad693fc61ffb09e8d1a7d71a.s3tc.ctex"]
 
 [params]
 

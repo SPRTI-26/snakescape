@@ -3,7 +3,7 @@
 importer="texture"
 type="CompressedTexture2D"
 uid="uid://byfj4bvy4n3im"
-path.s3tc="res://.godot/imported/snake.jpeg-31f61f6326da9973282b9b2aea13f32c.s3tc.ctex"
+path.s3tc="res://.godot/imported/snake.jpeg-bc54ae1644796dfaa98f47992c3638c7.s3tc.ctex"
 metadata={
 "imported_formats": ["s3tc_bptc"],
 "vram_texture": true
@@ -11,8 +11,8 @@ metadata={
 
 [deps]
 
-source_file="res://assets/snake.jpeg"
-dest_files=["res://.godot/imported/snake.jpeg-31f61f6326da9973282b9b2aea13f32c.s3tc.ctex"]
+source_file="res://assets/images/snake.jpeg"
+dest_files=["res://.godot/imported/snake.jpeg-bc54ae1644796dfaa98f47992c3638c7.s3tc.ctex"]
 
 [params]
 

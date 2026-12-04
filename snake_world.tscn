@@ -2,9 +2,9 @@
 
 [ext_resource type="Script" uid="uid://5pbl7gjlucx3" path="res://player.gd" id="1_glv2v"]
 [ext_resource type="Script" uid="uid://dtwujvmpsynk4" path="res://ground.gd" id="1_r0du0"]
-[ext_resource type="Texture2D" uid="uid://c64jxiiocxy4i" path="res://assets/Ground.jpg" id="1_uu6xs"]
+[ext_resource type="Texture2D" uid="uid://c64jxiiocxy4i" path="res://assets/images/Ground.jpg" id="1_uu6xs"]
 [ext_resource type="Script" uid="uid://bmlxlvwms55xb" path="res://inimigo.gd" id="4_fos0i"]
-[ext_resource type="Texture2D" uid="uid://byfj4bvy4n3im" path="res://assets/snake.jpeg" id="5_3dxm6"]
+[ext_resource type="Texture2D" uid="uid://byfj4bvy4n3im" path="res://assets/images/snake.jpeg" id="5_3dxm6"]
 [ext_resource type="PackedScene" uid="uid://duxvvik0d8b3u" path="res://node_3d.tscn" id="6_dpq7d"]
 
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_uu6xs"]
@@ -85,23 +85,10 @@ transform = Transform3D(1, 0, 0, 0, 0.07991315, 0.99680185, 0, -0.99680185, 0.07
 light_energy = 0.474
 shadow_enabled = true
 
-[node name="CanvasLayer" type="CanvasLayer" parent="." unique_id=1559654360]
-
-[node name="TelaMorte" type="ColorRect" parent="CanvasLayer" unique_id=1127235330]
-visible = false
-anchors_preset = 15
-anchor_right = 1.0
-anchor_bottom = 1.0
-grow_horizontal = 2
-grow_vertical = 2
-color = Color(0.7530765, 0, 0.02497081, 1)
-
-[node name="Label" type="Label" parent="CanvasLayer/TelaMorte" unique_id=430774860]
-layout_mode = 0
-offset_right = 40.0
-offset_bottom = 23.0
-text = "VoCE MoReEU"
-
 [node name="Labirinto" parent="." unique_id=1523165018 instance=ExtResource("6_dpq7d")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.4881434, 3.327232, -1.2028186)
+
+[node name="CanvasLayer" type="CanvasLayer" parent="." unique_id=772221970]
 
 [connection signal="area_entered" from="BichoEvade/Area3D" to="BichoEvade" method="_on_area_3d_area_entered"]
+[connection signal="body_entered" from="BichoEvade/Area3D" to="BichoEvade" method="_on_area_3d_body_entered"]
