@@ -14,7 +14,7 @@ uv1_scale = Vector3(100, 100, 100)
 size = Vector3(100, 1, 100)
 
 [sub_resource type="BoxShape3D" id="BoxShape3D_jkngk"]
-size = Vector3(20, 1, 20)
+size = Vector3(50, 1, 50)
 
 [sub_resource type="CapsuleShape3D" id="CapsuleShape3D_jkngk"]
 radius = 0.35
@@ -58,7 +58,7 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2.2, 0)
 [node name="Camera3D" type="Camera3D" parent="Player/Head" unique_id=318412619]
 
 [node name="BichoEvade" type="CharacterBody3D" parent="." unique_id=588160998]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -20, 4, -20)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -45, 4, -45)
 script = ExtResource("4_fos0i")
 
 [node name="Sprite3D" type="Sprite3D" parent="BichoEvade" unique_id=24957516]
