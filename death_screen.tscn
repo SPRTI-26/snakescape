@@ -2,6 +2,7 @@
 
 [ext_resource type="Script" uid="uid://bt4vryfhv1bsq" path="res://death_screen.gd" id="1_ex68u"]
 [ext_resource type="FontFile" uid="uid://dwv2q37hby7g2" path="res://OptimusPrinceps.ttf" id="2_6bi5g"]
+[ext_resource type="AudioStream" uid="uid://csarf0l4yr453" path="res://dark-souls-you-died-sound-effect_hm5sYFG.mp3" id="3_6bi5g"]
 
 [sub_resource type="Theme" id="Theme_7hc1q"]
 default_font = ExtResource("2_6bi5g")
@@ -34,10 +35,22 @@ tracks/1/keys = {
 "update": 0,
 "values": [Color(1, 1, 1, 1)]
 }
+tracks/2/type = "value"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath("Background/DeathText:scale")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector2(0.8, 0.8)]
+}
 
 [sub_resource type="Animation" id="Animation_hhlqb"]
 resource_name = "death_animation"
-length = 2.0
+length = 1.5
 step = 3.0
 tracks/0/type = "value"
 tracks/0/imported = false
@@ -62,6 +75,18 @@ tracks/1/keys = {
 "transitions": PackedFloat32Array(1),
 "update": 0,
 "values": [Color(1, 1, 1, 1)]
+}
+tracks/2/type = "value"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath("Background/DeathText:scale")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"times": PackedFloat32Array(0, 1),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [Vector2(0.8, 0.8), Vector2(1.15, 1.15)]
 }
 
 [sub_resource type="AnimationLibrary" id="AnimationLibrary_f562y"]
@@ -103,6 +128,8 @@ offset_right = 183.0
 offset_bottom = 39.0
 grow_horizontal = 2
 grow_vertical = 2
+scale = Vector2(0.8, 0.8)
+pivot_offset = Vector2(183, 39)
 theme = SubResource("Theme_7hc1q")
 text = "YOU  DIED"
 horizontal_alignment = 1
@@ -121,3 +148,6 @@ offset_bottom = 8.0
 [node name="AnimationPlayer" type="AnimationPlayer" parent="Background" unique_id=1427463279]
 root_node = NodePath("../..")
 libraries/ = SubResource("AnimationLibrary_f562y")
+
+[node name="DeathSound" type="AudioStreamPlayer" parent="." unique_id=1224281627]
+stream = ExtResource("3_6bi5g")
