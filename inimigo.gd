@@ -36,3 +36,13 @@ func _on_area_3d_body_entered(body):
 	if body.is_in_group("player"):
 		var tela = preload("res://death_screen.tscn").instantiate()
 		get_tree().current_scene.get_node("CanvasLayer").add_child(tela)
+
+var vida = 100
+func receber_dano(dano):
+	vida -= dano
+	
+	print ("Vida da cobra: ", vida)
+	
+	if vida <= 0:
+		queue_free()
+		
