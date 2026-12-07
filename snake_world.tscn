@@ -1,4 +1,4 @@
-[gd_scene format=3 uid="uid://ffh1hd04l8vf"]
+[gd_scene format=3 uid="uid://cchv7v6d5ea4c"]
 
 [ext_resource type="Script" uid="uid://5pbl7gjlucx3" path="res://player.gd" id="1_glv2v"]
 [ext_resource type="Script" uid="uid://dtwujvmpsynk4" path="res://ground.gd" id="1_r0du0"]
@@ -99,16 +99,16 @@ shape = SubResource("CapsuleShape3D_uet45")
 [node name="CollisionShape3D" type="CollisionShape3D" parent="BichoEvade/Area3D" unique_id=244316141]
 shape = SubResource("SphereShape3D_jkngk")
 
-[node name="WorldEnvironment" type="WorldEnvironment" parent="." unique_id=22205054]
+[node name="Sol" type="WorldEnvironment" parent="." unique_id=22205054]
 environment = SubResource("Environment_t44sn")
 
-[node name="DirectionalLight3D" type="DirectionalLight3D" parent="WorldEnvironment" unique_id=1390058480]
+[node name="DirectionalLight3D" type="DirectionalLight3D" parent="Sol" unique_id=1390058480]
 transform = Transform3D(1, 0, 0, 0, 0.07991315, 0.99680185, 0, -0.99680185, 0.07991315, 0, 8.981309, 0)
 light_energy = 0.474
 shadow_enabled = true
 
 [node name="Labirinto" parent="." unique_id=1523165018 instance=ExtResource("6_dpq7d")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.4881434, 3.327232, -1.2028186)
+transform = Transform3D(1.5, 0, 0, 0, 1.5, 0, 0, 0, 1.5, 0, 0, 0)
 
 [node name="CanvasLayer" type="CanvasLayer" parent="." unique_id=772221970]
 
