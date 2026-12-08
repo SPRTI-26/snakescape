@@ -7,6 +7,7 @@
 [ext_resource type="Script" uid="uid://bmlxlvwms55xb" path="res://inimigo.gd" id="4_fos0i"]
 [ext_resource type="Texture2D" uid="uid://byfj4bvy4n3im" path="res://assets/images/snake.jpeg" id="5_3dxm6"]
 [ext_resource type="Script" uid="uid://c6smblnkoc2of" path="res://painel_computador.gd" id="5_dpq7d"]
+[ext_resource type="ArrayMesh" uid="uid://c8emxo6w1m5bt" path="res://assets/extreme.obj" id="5_estdu"]
 [ext_resource type="FontFile" uid="uid://cbdachbqq5xe" path="res://assets/BigBlueTerm437NerdFontMono-Regular.ttf" id="5_vdhi2"]
 [ext_resource type="PackedScene" uid="uid://b004f5kd5vdar" path="res://computador.tscn" id="6_dpq7d"]
 [ext_resource type="Script" uid="uid://cumdi2o7wkjbk" path="res://minigame_senha.gd" id="7_51bf5"]
@@ -26,11 +27,8 @@ size = Vector3(50, 1, 50)
 radius = 0.35
 height = 1.8
 
-[sub_resource type="BoxMesh" id="BoxMesh_xvsnl"]
-size = Vector3(0.12, 0.15, 0.4)
-
-[sub_resource type="BoxMesh" id="BoxMesh_5jjv4"]
-size = Vector3(0.1, 0.2, 0.12)
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_estdu"]
+albedo_color = Color(0.17641911, 0.17641908, 0.17641908, 1)
 
 [sub_resource type="CapsuleShape3D" id="CapsuleShape3D_uet45"]
 
@@ -74,38 +72,37 @@ mesh = SubResource("BoxMesh_jkngk")
 [node name="CollisionShape3D" type="CollisionShape3D" parent="Ground" unique_id=1610115267]
 shape = SubResource("BoxShape3D_jkngk")
 
-[node name="Player" type="CharacterBody3D" parent="Ground/CollisionShape3D" unique_id=590123290 groups=["player"]]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1, 0)
+[node name="Player" type="CharacterBody3D" parent="." unique_id=590123290 groups=["player"]]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -5.9081054, 0, 11.263386)
 script = ExtResource("1_glv2v")
 
-[node name="CollisionShape3D" type="CollisionShape3D" parent="Ground/CollisionShape3D/Player" unique_id=441914076]
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Player" unique_id=441914076]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.5, 0)
 shape = SubResource("CapsuleShape3D_jkngk")
 
-[node name="Head" type="Node3D" parent="Ground/CollisionShape3D/Player" unique_id=2143145600]
+[node name="Head" type="Node3D" parent="Player" unique_id=2143145600]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2.2, 0)
 
-[node name="Camera3D" type="Camera3D" parent="Ground/CollisionShape3D/Player/Head" unique_id=318412619]
+[node name="Camera3D" type="Camera3D" parent="Player/Head" unique_id=318412619]
 
-[node name="Arma" type="Node3D" parent="Ground/CollisionShape3D/Player/Head/Camera3D" unique_id=123984888]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.35, -0.25, -0.65)
+[node name="Arma" type="Node3D" parent="Player/Head/Camera3D" unique_id=123984888]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.27476645, -0.25, -0.6499996)
 script = ExtResource("4_dpq7d")
 
-[node name="Corpo" type="MeshInstance3D" parent="Ground/CollisionShape3D/Player/Head/Camera3D/Arma" unique_id=1509542930]
-mesh = SubResource("BoxMesh_xvsnl")
+[node name="Corpo" type="MeshInstance3D" parent="Player/Head/Camera3D/Arma" unique_id=1509542930]
+transform = Transform3D(-2.1855695e-09, 0.05, -2.1855695e-09, 0, -2.1855695e-09, -0.05, -0.05, -2.1855695e-09, 9.553427e-17, -0.10258436, -0.08176255, 0)
+material_override = SubResource("StandardMaterial3D_estdu")
+mesh = ExtResource("5_estdu")
 
-[node name="Cabo" type="MeshInstance3D" parent="Ground/CollisionShape3D/Player/Head/Camera3D/Arma/Corpo" unique_id=1986935350]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.15, 0.1)
-mesh = SubResource("BoxMesh_5jjv4")
-
-[node name="Mira" type="RayCast3D" parent="Ground/CollisionShape3D/Player/Head/Camera3D/Arma" unique_id=954812856]
+[node name="Mira" type="RayCast3D" parent="Player/Head/Camera3D/Arma" unique_id=954812856]
 target_position = Vector3(0, 0, -50)
 
 [node name="BichoEvade" type="CharacterBody3D" parent="." unique_id=588160998]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -45, 4, -45)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -8.799488, 4, -45)
 script = ExtResource("4_fos0i")
 
 [node name="Sprite3D" type="Sprite3D" parent="BichoEvade" unique_id=24957516]
+transform = Transform3D(0.7, 0, 0, 0, 0.7, 0, 0, 0, 0.7, 0.031118393, 0, -0.0023918152)
 billboard = 1
 texture = ExtResource("5_3dxm6")
 
@@ -128,7 +125,7 @@ shadow_enabled = true
 [node name="CanvasLayer" type="CanvasLayer" parent="." unique_id=772221970]
 
 [node name="Computador" parent="." unique_id=2129469532 node_paths=PackedStringArray("interface_computador") instance=ExtResource("6_dpq7d")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3.4105644, 1.6779323, -1.783124)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -7.782425, 1.6779323, 6.3162727)
 interface_computador = NodePath("../InterfaceComputador")
 
 [node name="InterfaceComputador" type="CanvasLayer" parent="." unique_id=1423114556]
