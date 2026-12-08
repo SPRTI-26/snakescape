@@ -4,6 +4,10 @@
 [ext_resource type="Script" uid="uid://0034v2nahj05" path="res://labirinto.gd" id="1_noarx"]
 [ext_resource type="Texture2D" uid="uid://dxdmrds6wd1rt" path="res://assets/images/porta.png" id="3_a0tk4"]
 
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_dflx8"]
+albedo_texture = ExtResource("3_a0tk4")
+uv1_scale = Vector3(3, 2, 1)
+
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_ayf2h"]
 albedo_color = Color(0.34901962, 0.25490198, 0.09019608, 0.27058825)
 albedo_texture = ExtResource("3_a0tk4")
@@ -16,6 +20,26 @@ size = Vector3(2.4, 2.8, 0.2)
 
 [sub_resource type="BoxShape3D" id="BoxShape3D_5g65a"]
 size = Vector3(2.4, 2.8, 0.2)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_v0loo"]
+albedo_texture = ExtResource("3_a0tk4")
+uv1_scale = Vector3(3, 2, 1)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_p44nx"]
+albedo_texture = ExtResource("3_a0tk4")
+uv1_scale = Vector3(3, 2, 1)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_bu5h3"]
+albedo_texture = ExtResource("3_a0tk4")
+uv1_scale = Vector3(3, 2, 1)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_kgdwu"]
+albedo_texture = ExtResource("3_a0tk4")
+uv1_scale = Vector3(3, 2, 1)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_ejg3d"]
+albedo_texture = ExtResource("3_a0tk4")
+uv1_scale = Vector3(3, 2, 3)
 
 [sub_resource type="BoxShape3D" id="BoxShape3D_a202f"]
 size = Vector3(23.75, 3, 0.3)
@@ -73,6 +97,7 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -8.75, 1.4, -5)
 script = ExtResource("1_a202f")
 
 [node name="MeshInstance3D" type="MeshInstance3D" parent="porta1" unique_id=352271607]
+material_override = SubResource("StandardMaterial3D_dflx8")
 mesh = SubResource("BoxMesh_5g65a")
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="porta1" unique_id=312041661]
@@ -83,6 +108,7 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 10, 1.4, -15)
 script = ExtResource("1_a202f")
 
 [node name="MeshInstance3D" type="MeshInstance3D" parent="porta6" unique_id=613021264]
+material_override = SubResource("StandardMaterial3D_v0loo")
 mesh = SubResource("BoxMesh_5g65a")
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="porta6" unique_id=1681750928]
@@ -93,6 +119,7 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 8.75, 1.4, 5)
 script = ExtResource("1_a202f")
 
 [node name="MeshInstance3D" type="MeshInstance3D" parent="porta2" unique_id=1596988061]
+material_override = SubResource("StandardMaterial3D_p44nx")
 mesh = SubResource("BoxMesh_5g65a")
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="porta2" unique_id=2107192444]
@@ -104,6 +131,7 @@ constant_linear_velocity = Vector3(0, 1.4, 0)
 script = ExtResource("1_a202f")
 
 [node name="MeshInstance3D" type="MeshInstance3D" parent="porta3" unique_id=162338427]
+material_override = SubResource("StandardMaterial3D_bu5h3")
 mesh = SubResource("BoxMesh_5g65a")
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="porta3" unique_id=2101205853]
@@ -115,6 +143,7 @@ script = ExtResource("1_a202f")
 
 [node name="MeshInstance3D" type="MeshInstance3D" parent="porta4" unique_id=24908168]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.26553345, 0, -1.16068435e-08)
+material_override = SubResource("StandardMaterial3D_kgdwu")
 mesh = SubResource("BoxMesh_5g65a")
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="porta4" unique_id=212250145]
@@ -126,6 +155,7 @@ script = ExtResource("1_a202f")
 
 [node name="MeshInstance3D" type="MeshInstance3D" parent="porta5" unique_id=581866481]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.19558716, 0, 8.549392e-09)
+material_override = SubResource("StandardMaterial3D_ejg3d")
 mesh = SubResource("BoxMesh_5g65a")
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="porta5" unique_id=1651458385]

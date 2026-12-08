@@ -65,7 +65,7 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -1, 0)
 script = ExtResource("1_r0du0")
 
 [node name="MeshInstance3D" type="MeshInstance3D" parent="Ground" unique_id=1091271948]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.9166746, 1.203126, -0.24817371)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.917, 0.5, -0.248)
 material_override = SubResource("StandardMaterial3D_uu6xs")
 mesh = SubResource("BoxMesh_jkngk")
 
