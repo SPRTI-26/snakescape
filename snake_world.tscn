@@ -6,7 +6,11 @@
 [ext_resource type="Script" uid="uid://3tb0uttak1y3" path="res://arma.gd" id="4_dpq7d"]
 [ext_resource type="Script" uid="uid://bmlxlvwms55xb" path="res://inimigo.gd" id="4_fos0i"]
 [ext_resource type="Texture2D" uid="uid://byfj4bvy4n3im" path="res://assets/images/snake.jpeg" id="5_3dxm6"]
-[ext_resource type="PackedScene" uid="uid://duxvvik0d8b3u" path="res://node_3d.tscn" id="6_dpq7d"]
+[ext_resource type="Script" uid="uid://c6smblnkoc2of" path="res://painel_computador.gd" id="5_dpq7d"]
+[ext_resource type="FontFile" uid="uid://cbdachbqq5xe" path="res://assets/BigBlueTerm437NerdFontMono-Regular.ttf" id="5_vdhi2"]
+[ext_resource type="PackedScene" uid="uid://b004f5kd5vdar" path="res://computador.tscn" id="6_dpq7d"]
+[ext_resource type="Script" uid="uid://cumdi2o7wkjbk" path="res://minigame_senha.gd" id="7_51bf5"]
+[ext_resource type="PackedScene" uid="uid://duxvvik0d8b3u" path="res://labirinto.tscn" id="11_pd54c"]
 
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_uu6xs"]
 albedo_texture = ExtResource("1_uu6xs")
@@ -42,7 +46,21 @@ sky_material = SubResource("ProceduralSkyMaterial_t44sn")
 background_mode = 2
 sky = SubResource("Sky_fg8fa")
 
-[node name="Mundo" type="Node3D" unique_id=6495465]
+[sub_resource type="LabelSettings" id="LabelSettings_t44sn"]
+font = ExtResource("5_vdhi2")
+font_size = 24
+font_color = Color(0, 1, 0, 1)
+
+[sub_resource type="LabelSettings" id="LabelSettings_fg8fa"]
+font = ExtResource("5_vdhi2")
+
+[sub_resource type="LabelSettings" id="LabelSettings_w2lkx"]
+font = ExtResource("5_vdhi2")
+
+[sub_resource type="LabelSettings" id="LabelSettings_thd86"]
+font = ExtResource("5_vdhi2")
+
+[node name="Node3D" type="Node3D" unique_id=6495465]
 
 [node name="Ground" type="StaticBody3D" parent="." unique_id=1660133348]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -1, 0)
@@ -107,10 +125,99 @@ transform = Transform3D(1, 0, 0, 0, 0.07991315, 0.99680185, 0, -0.99680185, 0.07
 light_energy = 0.474
 shadow_enabled = true
 
-[node name="Labirinto" parent="." unique_id=1523165018 instance=ExtResource("6_dpq7d")]
-transform = Transform3D(1.5, 0, 0, 0, 1.5, 0, 0, 0, 1.5, 0, 0, 0)
-
 [node name="CanvasLayer" type="CanvasLayer" parent="." unique_id=772221970]
+
+[node name="Computador" parent="." unique_id=2129469532 node_paths=PackedStringArray("interface_computador") instance=ExtResource("6_dpq7d")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3.4105644, 1.6779323, -1.783124)
+interface_computador = NodePath("../InterfaceComputador")
+
+[node name="InterfaceComputador" type="CanvasLayer" parent="." unique_id=1423114556]
+
+[node name="PainelComputador" type="Control" parent="InterfaceComputador" unique_id=1697106579]
+visible = false
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("5_dpq7d")
+
+[node name="Fundo" type="ColorRect" parent="InterfaceComputador/PainelComputador" unique_id=1503889585]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0, 0, 0, 1)
+
+[node name="VBoxContainer" type="VBoxContainer" parent="InterfaceComputador/PainelComputador/Fundo" unique_id=946523169]
+layout_mode = 0
+offset_left = 40.0
+offset_top = 40.0
+offset_right = 540.0
+offset_bottom = 440.0
+
+[node name="TextoTerminal" type="Label" parent="InterfaceComputador/PainelComputador/Fundo/VBoxContainer" unique_id=1056870843]
+layout_mode = 2
+text = "TERMINAL DE ACESSO
+-------------------------
+Sistema inicializado...
+Aguardando comando do usuário_"
+label_settings = SubResource("LabelSettings_t44sn")
+
+[node name="BotaoAcessar" type="Button" parent="InterfaceComputador/PainelComputador/Fundo/VBoxContainer" unique_id=1936872252]
+layout_mode = 2
+text = "> ACESSAR SISTEMA"
+
+[node name="BotaoProgramas" type="Button" parent="InterfaceComputador/PainelComputador/Fundo/VBoxContainer" unique_id=1251989596]
+layout_mode = 2
+text = "> EXECUTAR PROGRAMA"
+
+[node name="BotaoSair" type="Button" parent="InterfaceComputador/PainelComputador/Fundo/VBoxContainer" unique_id=1474538823]
+layout_mode = 2
+text = "> DESCONECTAR"
+
+[node name="TelaMinigame" type="Control" parent="InterfaceComputador/PainelComputador" unique_id=979019083]
+visible = false
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("7_51bf5")
+
+[node name="VBoxContainer" type="VBoxContainer" parent="InterfaceComputador/PainelComputador/TelaMinigame" unique_id=2021149665]
+layout_mode = 0
+offset_right = 40.0
+offset_bottom = 40.0
+
+[node name="Título" type="Label" parent="InterfaceComputador/PainelComputador/TelaMinigame/VBoxContainer" unique_id=656434157]
+layout_mode = 2
+text = "SISTEMA DE SEGURANÇA"
+label_settings = SubResource("LabelSettings_fg8fa")
+
+[node name="Instrução" type="Label" parent="InterfaceComputador/PainelComputador/TelaMinigame/VBoxContainer" unique_id=629963238]
+layout_mode = 2
+text = "Descubra a senha de acesso:"
+label_settings = SubResource("LabelSettings_w2lkx")
+
+[node name="Senha" type="Label" parent="InterfaceComputador/PainelComputador/TelaMinigame/VBoxContainer" unique_id=163303423]
+layout_mode = 2
+text = "CÓDIGO: 4 8 2 1"
+label_settings = SubResource("LabelSettings_thd86")
+
+[node name="CampoSenha" type="LineEdit" parent="InterfaceComputador/PainelComputador/TelaMinigame/VBoxContainer" unique_id=1107252872]
+layout_mode = 2
+placeholder_text = "Digite a senha..."
+
+[node name="BotaoConfirmar" type="Button" parent="InterfaceComputador/PainelComputador/TelaMinigame/VBoxContainer" unique_id=33164483]
+layout_mode = 2
+text = "VERIFICAR"
+
+[node name="Labirinto" parent="." unique_id=1523165018 instance=ExtResource("11_pd54c")]
 
 [connection signal="area_entered" from="BichoEvade/Area3D" to="BichoEvade" method="_on_area_3d_area_entered"]
 [connection signal="body_entered" from="BichoEvade/Area3D" to="BichoEvade" method="_on_area_3d_body_entered"]

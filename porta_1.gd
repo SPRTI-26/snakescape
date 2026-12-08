@@ -9,7 +9,7 @@ var animando = false
 func _input(event):
 	if event is InputEventKey:
 		if event.pressed and not event.echo:
-			if event.keycode == KEY_E:
+			if event.keycode == KEY_O:
 				movimentar_porta()
 
 func movimentar_porta():

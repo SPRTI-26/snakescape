@@ -1,0 +1,75 @@
+[gd_scene format=3 uid="uid://b004f5kd5vdar"]
+
+[ext_resource type="Script" uid="uid://daetmuxpohnha" path="res://computador.gd" id="1_h2qch"]
+[ext_resource type="FontFile" uid="uid://cbdachbqq5xe" path="res://assets/BigBlueTerm437NerdFontMono-Regular.ttf" id="2_dufxr"]
+
+[sub_resource type="LabelSettings" id="LabelSettings_o68yp"]
+font = ExtResource("2_dufxr")
+font_size = 32
+font_color = Color(0, 1, 0, 1)
+
+[sub_resource type="BoxMesh" id="BoxMesh_t44sn"]
+size = Vector3(2, 1.4, 0.25)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_6iehj"]
+
+[sub_resource type="PlaneMesh" id="PlaneMesh_fg8fa"]
+size = Vector2(1.8, 1.1)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_t44sn"]
+size = Vector3(3, 2, 3)
+
+[node name="Computador" type="Node3D" unique_id=2129469532]
+script = ExtResource("1_h2qch")
+
+[node name="SubViewport" type="SubViewport" parent="." unique_id=1662459948]
+disable_3d = true
+size = Vector2i(1024, 600)
+render_target_update_mode = 4
+
+[node name="Interface" type="Control" parent="SubViewport" unique_id=1542101238]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="Fundo" type="ColorRect" parent="SubViewport/Interface" unique_id=825077729]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0, 0, 0, 1)
+
+[node name="Título" type="Label" parent="SubViewport/Interface" unique_id=862075055]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+text = "TERMINAL DE ACESSO
+
+SISTEMA INICIALIZADO
+
+AGUARDANDO USUARIO..."
+label_settings = SubResource("LabelSettings_o68yp")
+
+[node name="Monitor" type="MeshInstance3D" parent="." unique_id=1545743589]
+mesh = SubResource("BoxMesh_t44sn")
+
+[node name="Tela" type="MeshInstance3D" parent="." unique_id=300284602]
+transform = Transform3D(1, 0, 0, 0, -4.3711385e-08, -0.99999994, 0, 0.99999994, -4.3711385e-08, 0, 0, 0.169047)
+material_override = SubResource("StandardMaterial3D_6iehj")
+mesh = SubResource("PlaneMesh_fg8fa")
+
+[node name="Area3D" type="Area3D" parent="." unique_id=1414302984]
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Area3D" unique_id=499414042]
+shape = SubResource("BoxShape3D_t44sn")
+
+[node name="PosicaoCamera" type="Marker3D" parent="." unique_id=636671175]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.3, 2.5)
