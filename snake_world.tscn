@@ -10,6 +10,7 @@
 [ext_resource type="ArrayMesh" uid="uid://c8emxo6w1m5bt" path="res://assets/extreme.obj" id="5_estdu"]
 [ext_resource type="FontFile" uid="uid://cbdachbqq5xe" path="res://assets/BigBlueTerm437NerdFontMono-Regular.ttf" id="5_vdhi2"]
 [ext_resource type="PackedScene" uid="uid://b004f5kd5vdar" path="res://computador.tscn" id="6_dpq7d"]
+[ext_resource type="AudioStream" uid="uid://dogvbqvwvk1qv" path="res://assets/gunshot.wav" id="6_ejg3d"]
 [ext_resource type="Script" uid="uid://cumdi2o7wkjbk" path="res://minigame_senha.gd" id="7_51bf5"]
 [ext_resource type="PackedScene" uid="uid://duxvvik0d8b3u" path="res://labirinto.tscn" id="11_pd54c"]
 
@@ -29,6 +30,14 @@ height = 1.8
 
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_estdu"]
 albedo_color = Color(0.17641911, 0.17641908, 0.17641908, 1)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_uet45"]
+shading_mode = 0
+albedo_color = Color(0.9575731, 0.95674616, 0, 1)
+
+[sub_resource type="SphereMesh" id="SphereMesh_jkngk"]
+radius = 0.15
+height = 0.3
 
 [sub_resource type="CapsuleShape3D" id="CapsuleShape3D_uet45"]
 
@@ -97,6 +106,20 @@ mesh = ExtResource("5_estdu")
 [node name="Mira" type="RayCast3D" parent="Player/Head/Camera3D/Arma" unique_id=954812856]
 target_position = Vector3(0, 0, -50)
 
+[node name="Flash" type="Marker3D" parent="Player/Head/Camera3D/Arma" unique_id=59508606]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -0.20853901)
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="Player/Head/Camera3D/Arma/Flash" unique_id=1523422941]
+visible = false
+material_override = SubResource("StandardMaterial3D_uet45")
+mesh = SubResource("SphereMesh_jkngk")
+
+[node name="OmniLight3D" type="OmniLight3D" parent="Player/Head/Camera3D/Arma/Flash" unique_id=221372774]
+visible = false
+
+[node name="AudioStreamPlayer3D" type="AudioStreamPlayer3D" parent="Player/Head/Camera3D/Arma" unique_id=1148077192]
+stream = ExtResource("6_ejg3d")
+
 [node name="BichoEvade" type="CharacterBody3D" parent="." unique_id=588160998]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -8.799488, 4, -45)
 script = ExtResource("4_fos0i")
@@ -112,6 +135,23 @@ shape = SubResource("CapsuleShape3D_uet45")
 [node name="Area3D" type="Area3D" parent="BichoEvade" unique_id=1148220408]
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="BichoEvade/Area3D" unique_id=244316141]
+shape = SubResource("SphereShape3D_jkngk")
+
+[node name="BichoEvade2" type="CharacterBody3D" parent="." unique_id=1885402212]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -26.51493, 8, -21.326199)
+script = ExtResource("4_fos0i")
+
+[node name="Sprite3D" type="Sprite3D" parent="BichoEvade2" unique_id=1816181443]
+transform = Transform3D(0.7, 0, 0, 0, 0.7, 0, 0, 0, 0.7, 0.031118393, 0, -0.0023918152)
+billboard = 1
+texture = ExtResource("5_3dxm6")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="BichoEvade2" unique_id=312715440]
+shape = SubResource("CapsuleShape3D_uet45")
+
+[node name="Area3D" type="Area3D" parent="BichoEvade2" unique_id=1572169889]
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="BichoEvade2/Area3D" unique_id=1332614105]
 shape = SubResource("SphereShape3D_jkngk")
 
 [node name="Sol" type="WorldEnvironment" parent="." unique_id=22205054]
@@ -218,3 +258,5 @@ text = "VERIFICAR"
 
 [connection signal="area_entered" from="BichoEvade/Area3D" to="BichoEvade" method="_on_area_3d_area_entered"]
 [connection signal="body_entered" from="BichoEvade/Area3D" to="BichoEvade" method="_on_area_3d_body_entered"]
+[connection signal="area_entered" from="BichoEvade2/Area3D" to="BichoEvade2" method="_on_area_3d_area_entered"]
+[connection signal="body_entered" from="BichoEvade2/Area3D" to="BichoEvade2" method="_on_area_3d_body_entered"]
