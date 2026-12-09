@@ -42,9 +42,6 @@ font = ExtResource("5_vdhi2")
 [sub_resource type="LabelSettings" id="LabelSettings_w2lkx"]
 font = ExtResource("5_vdhi2")
 
-[sub_resource type="LabelSettings" id="LabelSettings_thd86"]
-font = ExtResource("5_vdhi2")
-
 [node name="Node3D" type="Node3D" unique_id=6495465]
 
 [node name="Ground" type="StaticBody3D" parent="." unique_id=1660133348]
@@ -151,20 +148,26 @@ layout_mode = 2
 text = "SISTEMA DE SEGURANÇA"
 label_settings = SubResource("LabelSettings_fg8fa")
 
-[node name="Instrução" type="Label" parent="InterfaceComputador/PainelComputador/TelaMinigame/VBoxContainer" unique_id=629963238]
+[node name="Instrucao" type="Label" parent="InterfaceComputador/PainelComputador/TelaMinigame/VBoxContainer" unique_id=629963238]
 layout_mode = 2
-text = "Descubra a senha de acesso:"
+text = "DESCUBRA A PALAVRA SECRETA"
 label_settings = SubResource("LabelSettings_w2lkx")
 
-[node name="Senha" type="Label" parent="InterfaceComputador/PainelComputador/TelaMinigame/VBoxContainer" unique_id=163303423]
+[node name="Historico" type="RichTextLabel" parent="InterfaceComputador/PainelComputador/TelaMinigame/VBoxContainer" unique_id=1047032587]
+custom_minimum_size = Vector2(450, 250)
 layout_mode = 2
+bbcode_enabled = true
 text = "CÓDIGO: 4 8 2 1"
-label_settings = SubResource("LabelSettings_thd86")
 
-[node name="CampoSenha" type="LineEdit" parent="InterfaceComputador/PainelComputador/TelaMinigame/VBoxContainer" unique_id=1107252872]
+[node name="CampoPalavra" type="LineEdit" parent="InterfaceComputador/PainelComputador/TelaMinigame/VBoxContainer" unique_id=1107252872]
 layout_mode = 2
-placeholder_text = "Digite a senha..."
+placeholder_text = "DIGITE 4 DÍGITOS"
+max_length = 4
 
 [node name="BotaoConfirmar" type="Button" parent="InterfaceComputador/PainelComputador/TelaMinigame/VBoxContainer" unique_id=33164483]
 layout_mode = 2
-text = "VERIFICAR"
+text = "ENVIAR PALAVRA"
+
+[node name="BotaoVoltar" type="Button" parent="InterfaceComputador/PainelComputador/TelaMinigame/VBoxContainer" unique_id=195459839]
+layout_mode = 2
+text = "VOLTAR AO TERMINAL"

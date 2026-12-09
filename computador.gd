@@ -33,10 +33,6 @@ func _process(_delta):
 		if Input.is_action_just_pressed("interagir"):
 			abrir_computador()
 
-	elif usando_computador:
-		if Input.is_action_just_pressed("interagir"):
-			fechar_computador()
-
 
 func _ao_entrar(body):
 	if body is CharacterBody3D:
