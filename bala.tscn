@@ -1,0 +1,24 @@
+[gd_scene format=3 uid="uid://m8bk1kb7a3b8"]
+
+[ext_resource type="Script" uid="uid://d2bo8ulr1iase" path="res://bala.gd" id="1_jk513"]
+[ext_resource type="Texture2D" uid="uid://n4w4qmuw5ovt" path="res://assets/images/images.jpeg" id="2_ag3k0"]
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_5jjv4"]
+albedo_color = Color(0.93333334, 0.6313726, 0.13725491, 1)
+albedo_texture = ExtResource("2_ag3k0")
+emission_enabled = true
+emission = Color(1, 0.6862745, 0.25490198, 1)
+emission_energy_multiplier = 3.0
+
+[sub_resource type="SphereMesh" id="SphereMesh_xvsnl"]
+material = SubResource("StandardMaterial3D_5jjv4")
+radius = 0.05
+height = 0.03
+is_hemisphere = true
+
+[node name="Bala" type="Node3D" unique_id=415112350]
+script = ExtResource("1_jk513")
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="." unique_id=1923391475]
+transform = Transform3D(5, 0, 0, 0, 5, 0, 0, 0, 5, 0, 0, 0)
+mesh = SubResource("SphereMesh_xvsnl")
